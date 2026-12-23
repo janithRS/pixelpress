@@ -1,0 +1,37 @@
+{
+  // Copy this file to wrangler.jsonc and fill it in. See README.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pixelpress",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // The address the editor lives at. The Worker creates the DNS record on deploy.
+  "routes": [{ "pattern": "blog.example.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+  },
+  // Optional: a Worker that serves your blog's pages. With it, every address outside
+  // /editor, /auth and /api shows the blog; without it, / redirects to the editor.
+  // "services": [{ "binding": "SITE", "service": "my-site" }],
+  "vars": {
+    // Who may sign in: GitHub usernames, separated by commas.
+    "ALLOWED_USERS": "your-github-username",
+    // The repo that holds your posts, and the branch to commit to.
+    "REPO": "your-github-username/your-blog",
+    "BRANCH": "main",
+    // Where posts and images live in that repo (these are the defaults).
+    "POSTS_DIR": "content/posts",
+    "IMAGES_DIR": "public/images/blog",
+    // The address IMAGES_DIR is served from on the live blog.
+    "IMAGES_URL": "/images/blog",
+    // The live blog, for "View blog" and links to published posts. Optional.
+    "BLOG_URL": "https://blog.example.com",
+    "SITE_NAME": "My blog",
+    // With SITE: the path under which SITE serves posts ("/" if at its root), and the
+    // address SITE expects requests for (defaults to this Worker's own).
+    // "SITE_PREFIX": "/blog",
+    // "SITE_ORIGIN": "https://example.com",
+  },
+  // Set as secrets, never here: GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET
+}

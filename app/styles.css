@@ -1,0 +1,268 @@
+@import "tailwindcss" source(none);
+@source "./";
+
+/* The retro look: cream paper, ink outlines, coin yellow and a red accent.
+   Change the colours in :root to restyle the editor. */
+
+@theme inline {
+  --font-sans: "Space Mono", ui-monospace, monospace;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-body: var(--body);
+  --color-accent: var(--accent);
+  --color-coin: var(--coin);
+  --color-coin-light: var(--coin-light);
+  --color-go: var(--go);
+  --color-border: var(--border);
+  --color-card: var(--card);
+}
+
+/* Motion moves in a few hard frames, like an 8-bit game, never a smooth ease. */
+@theme {
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: steps(2);
+}
+
+:root {
+  --background: #f6eedc;
+  --foreground: #1b1b1b;
+  --muted-foreground: #5a5348;
+  --body: #3a352e;
+  --accent: #c4161c;
+  --coin: #fbd000;
+  --coin-light: #fff4b8;
+  --go: #43b047;
+  --border: #1b1b1b;
+  --card: #fff8ea;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--coin);
+    color: var(--foreground);
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@utility font-pixel {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@utility font-mono {
+  font-family: var(--font-mono);
+}
+
+/* The preview pane: how a post body looks. */
+.prose-retro {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--body);
+  overflow-wrap: anywhere;
+}
+.prose-retro > * + * {
+  margin-top: 1.25em;
+}
+.prose-retro > :first-child {
+  margin-top: 0;
+}
+.prose-retro h1,
+.prose-retro h2,
+.prose-retro h3,
+.prose-retro h4 {
+  color: var(--foreground);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.prose-retro h1,
+.prose-retro h2,
+.prose-retro h3 {
+  margin-top: 2em;
+  font-size: 24px;
+}
+.prose-retro h4 {
+  margin-top: 1.6em;
+  font-size: 19px;
+}
+.prose-retro a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-retro strong {
+  color: var(--foreground);
+}
+.prose-retro ul,
+.prose-retro ol {
+  padding-left: 1.4em;
+}
+.prose-retro ul {
+  list-style: square;
+}
+.prose-retro ol {
+  list-style: decimal;
+}
+.prose-retro li + li {
+  margin-top: 0.5em;
+}
+.prose-retro blockquote {
+  padding: 18px 22px;
+  background: var(--card);
+  border: 3px solid var(--foreground);
+  box-shadow: 5px 5px 0 var(--foreground);
+  color: var(--foreground);
+  font-style: italic;
+}
+.prose-retro code {
+  padding: 1px 6px;
+  background: var(--coin-light);
+  border: 2px solid var(--foreground);
+  font-size: 0.88em;
+}
+.prose-retro pre {
+  padding: 20px;
+  overflow-x: auto;
+  background: var(--foreground);
+  color: var(--background);
+  border: 3px solid var(--foreground);
+  box-shadow: 6px 6px 0 var(--accent);
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.prose-retro pre code {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: inherit;
+}
+.prose-retro table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.prose-retro th,
+.prose-retro td {
+  overflow-wrap: normal;
+  padding: 10px 12px;
+  border: 2px solid var(--foreground);
+  text-align: left;
+  vertical-align: top;
+}
+.prose-retro td:first-child {
+  white-space: nowrap;
+}
+.prose-retro th {
+  background: var(--coin);
+  color: var(--foreground);
+}
+.prose-retro .video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 3px solid var(--foreground);
+  box-shadow: 6px 6px 0 var(--foreground);
+  background: var(--foreground);
+}
+.prose-retro .video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.prose-retro figure {
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+.prose-retro img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 3px solid var(--foreground);
+  box-shadow: 6px 6px 0 var(--foreground);
+}
+/* Collage: images on consecutive lines in Markdown (see app/ui/gallery.ts).
+   2 side by side, 3 as one big + two stacked, 4 as a square, 5+ in rows of three.
+   Each tile is an <img>, or a <figure> when the image has a caption. */
+.prose-retro .gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+.prose-retro .gallery > * {
+  position: relative;
+  min-height: 0;
+  aspect-ratio: 1;
+  margin: 0;
+}
+.prose-retro .gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: 4px 4px 0 var(--foreground);
+}
+.prose-retro .gallery figcaption {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  left: 3px;
+  margin: 0;
+  padding: 4px 8px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+}
+.prose-retro .gallery[data-count="3"] {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  aspect-ratio: 3 / 2;
+}
+.prose-retro .gallery[data-count="3"] > * {
+  aspect-ratio: auto;
+}
+.prose-retro .gallery[data-count="3"] > :first-child {
+  grid-row: span 2;
+}
+.prose-retro .gallery[data-count="5"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+.prose-retro figcaption {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.prose-retro hr {
+  margin: 2.5em auto;
+  width: 120px;
+  border: 0;
+  border-top: 3px dashed var(--foreground);
+}
