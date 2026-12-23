@@ -38,6 +38,13 @@ export interface Env {
   SITE_PREFIX?: string;
   /** The address SITE expects requests for; defaults to this Worker's own. */
   SITE_ORIGIN?: string;
+  /**
+   * Stylesheets for the preview, separated by commas, so it looks like the live blog: full
+   * URLs, or paths of CSS files in REPO. Unset, the preview uses the editor's own post style.
+   */
+  PREVIEW_CSS?: string;
+  /** The class the blog puts on the element around a post's body, for PREVIEW_CSS. */
+  PREVIEW_CLASS?: string;
 }
 
 const trimSlashes = (s: string) => s.replace(/^\/+|\/+$/g, "");
@@ -58,6 +65,11 @@ function settings(env: Env) {
     siteName: env.SITE_NAME || "Blog",
     sitePrefix: env.SITE_PREFIX === undefined ? "/blog" : `/${trimSlashes(env.SITE_PREFIX)}`,
     siteOrigin: env.SITE_ORIGIN || "",
+    previewCss: (env.PREVIEW_CSS || "")
+      .split(",")
+      .map((c) => c.trim())
+      .filter(Boolean),
+    previewClass: env.PREVIEW_CLASS || "",
   };
 }
 type Settings = ReturnType<typeof settings>;
@@ -239,6 +251,30 @@ async function api(request: Request, s: Settings, session: Session, path: string
       blogUrl: s.blogUrl,
       siteName: s.siteName,
       imagesUrl: s.imagesUrl,
+      // Repo files are served through /api/preview-css, since the repo may be private.
+      previewCss: s.previewCss.map((c) =>
+        /^https?:\/\//.test(c) ? c : `/api/preview-css/${trimSlashes(c)}`,
+      ),
+      previewClass: s.previewClass,
+    });
+  }
+
+  // Only the stylesheets named in PREVIEW_CSS.
+  const css = /^\/api\/preview-css\/(.+\.css)$/.exec(path);
+  if (css && method === "GET") {
+    if (!s.previewCss.some((c) => trimSlashes(c) === css[1])) {
+      return json({ error: "Not found" }, 404);
+    }
+    const res = await github(session.token, `${repo}/contents/${css[1]}?ref=${s.branch}`, {
+      headers: { accept: "application/vnd.github.raw" },
+    });
+    if (!res.ok) return json({ error: "Stylesheet not found" }, res.status);
+    return new Response(res.body, {
+      headers: {
+        "content-type": "text/css; charset=utf-8",
+        "cache-control": "private, max-age=300",
+        "x-content-type-options": "nosniff",
+      },
     });
   }
 

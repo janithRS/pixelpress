@@ -5,7 +5,31 @@ import { image, paragraph } from "./ui/gallery";
 import { parsePost, serializePost, slugify, type PostMeta } from "./frontmatter";
 
 /** The signed-in user and the blog's settings, from the Worker. */
-type Me = { login: string; repo: string; blogUrl: string; siteName: string; imagesUrl: string };
+type Me = {
+  login: string;
+  repo: string;
+  blogUrl: string;
+  siteName: string;
+  imagesUrl: string;
+  /** The blog's own stylesheets; when set, the preview renders in a frame with them. */
+  previewCss: string[];
+  previewClass: string;
+};
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/**
+ * The preview as a page of its own, styled only by the blog's stylesheets, so they can't touch
+ * the editor and the editor's styles can't touch them. No scripts run in it.
+ */
+function previewPage(me: Me, title: string, html: string) {
+  const links = me.previewCss
+    .map((href) => `<link rel="stylesheet" href="${escapeHtml(href)}">`)
+    .join("");
+  const heading = title ? `<h1>${escapeHtml(title)}</h1>` : "";
+  return `<!doctype html><html><head><meta charset="utf-8"><base target="_blank">${links}</head><body><main style="padding:20px">${heading}<div class="${escapeHtml(me.previewClass)}">${html}</div></main></body></html>`;
+}
 type ListItem = { slug: string; sha: string };
 type Open = {
   slug: string;
@@ -675,16 +699,25 @@ function PostEditor({
           placeholder="Write your post in Markdown. Paste or add images with + IMAGES; pick several for a collage."
           className={`min-h-[60vh] resize-y bg-background p-5 font-mono text-[15px] leading-[1.7] outline-none md:border-r-[3px] ${tab === "preview" ? "hidden md:block" : ""}`}
         />
-        <div
-          className={`min-h-[60vh] overflow-y-auto bg-background p-5 md:max-h-[80vh] ${tab === "write" ? "hidden md:block" : ""}`}
-        >
-          {meta.title && (
-            <h1 className="mb-8 font-pixel text-[clamp(18px,2.4vw,26px)] leading-[1.5]">
-              {meta.title}
-            </h1>
-          )}
-          <div className="prose-retro" dangerouslySetInnerHTML={{ __html: previewHtml }} />
-        </div>
+        {me.previewCss.length ? (
+          <iframe
+            title="Preview"
+            sandbox="allow-same-origin allow-popups"
+            srcDoc={previewPage(me, meta.title, previewHtml)}
+            className={`h-[70vh] w-full bg-white md:h-[80vh] ${tab === "write" ? "hidden md:block" : ""}`}
+          />
+        ) : (
+          <div
+            className={`min-h-[60vh] overflow-y-auto bg-background p-5 md:max-h-[80vh] ${tab === "write" ? "hidden md:block" : ""}`}
+          >
+            {meta.title && (
+              <h1 className="mb-8 font-pixel text-[clamp(18px,2.4vw,26px)] leading-[1.5]">
+                {meta.title}
+              </h1>
+            )}
+            <div className="prose-retro" dangerouslySetInnerHTML={{ __html: previewHtml }} />
+          </div>
+        )}
       </div>
     </div>
   );

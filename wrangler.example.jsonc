@@ -32,6 +32,10 @@
     // address SITE expects requests for (defaults to this Worker's own).
     // "SITE_PREFIX": "/blog",
     // "SITE_ORIGIN": "https://example.com",
+    // Optional: make the preview look like your blog. Stylesheets (full URLs, or paths of CSS
+    // files in REPO) separated by commas, and the class your blog puts around a post's body.
+    // "PREVIEW_CSS": "https://blog.example.com/styles/post.css",
+    // "PREVIEW_CLASS": "post-content",
   },
   // Set as secrets, never here: GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET
 }

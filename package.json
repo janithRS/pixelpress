@@ -1,6 +1,6 @@
 {
   "name": "pixelpress",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A blog editor in one Cloudflare Worker: sign in with GitHub, write Markdown, publish by committing to your repo.",
   "license": "MIT",
   "private": true,

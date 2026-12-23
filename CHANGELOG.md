@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (2026-12-23)
+
+- Theming without a fork: copy your own `theme.css` over `app/theme.css` before building to override the colour and font variables, or anything else
+- `PREVIEW_CSS` and `PREVIEW_CLASS`: render the preview in a sandboxed frame with your blog's own stylesheets, from URLs or from CSS files in the repo
+- Font variables moved to `:root`, so themes can override them
+
 ## 0.1.0 (2026-12-23)
 
 First public release, extracted from the editor behind blog.janithsilva.com.

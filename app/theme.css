@@ -1,0 +1,11 @@
+/*
+ * Your overrides. Empty here on purpose: to restyle the editor without forking, keep your own
+ * theme.css next to your wrangler.jsonc and copy it over this file before building (see README,
+ * "Theming"). It loads after styles.css, so anything here wins.
+ *
+ * :root {
+ *   --background: #ffffff;
+ *   --foreground: #111111;
+ *   --accent: #2563eb;
+ * }
+ */

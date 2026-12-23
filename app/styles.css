@@ -5,10 +5,6 @@
    Change the colours in :root to restyle the editor. */
 
 @theme inline {
-  --font-sans: "Space Mono", ui-monospace, monospace;
-  --font-mono: "Space Mono", ui-monospace, monospace;
-  --font-pixel: "Press Start 2P", ui-monospace, monospace;
-
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted-foreground: var(--muted-foreground);
@@ -27,7 +23,11 @@
   --default-transition-timing-function: steps(2);
 }
 
+/* The theme: override any of these in theme.css. */
 :root {
+  --font-sans: "Space Mono", ui-monospace, monospace;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
   --background: #f6eedc;
   --foreground: #1b1b1b;
   --muted-foreground: #5a5348;
